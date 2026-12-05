@@ -15,16 +15,16 @@ This is the record of those 18 hours (2026-12-04 21:25 – 12-05 15:33 KST).
 | | |
 | --- | --- |
 | **Game** | "Invaded Beach" — a third-person 3D scene where the protagonist survives on a beach among a crashed alien ship and fighter jet (three.js) |
-| **Time** | 18.0 h wall clock · ~10.5 h active · 8.0 h of model generation |
+| **Time** | 18.0 h wall clock · ≈10.5 h active · 8.0 h of model generation |
 | **Model calls** | 1,389 turns · 1,440 tool calls (13 errors, 0.9%) |
 | **Tokens** | 580M input · 436K output + 702K reasoning = 1.14M |
-| **Decode speed** | median ~168 tok/s, almost unchanged beyond 600K tokens of context |
+| **Decode speed** | median ≈168 tok/s, almost unchanged beyond 600K tokens of context |
 | **Human input** | 61 supervisor (Claude) messages · 27 direct user messages |
 | **Outcome** | The environment (wreckage, fire, smoke, sea, sky) came quickly under contracts. **The protagonist never became satisfactory** — the character pipeline was thrown out four times |
 
 ### Five findings
 
-1. **Speed and long context are clearly better than Inkling.** Decode ran at ~168 tok/s and barely slowed as the context grew. Inkling dropped from 122 to 52 tok/s.
+1. **Speed and long context are clearly better than Inkling.** Decode ran at ≈168 tok/s and barely slowed as the context grew. Inkling dropped from 122 to 52 tok/s.
 2. **It talks.** 40% of turns carried a human-readable explanation (Inkling: 0–18%). It reports with numbers and stops when told to. But its reports were often rosier than the screen.
 3. **Contracts still work.** Five environment elements (layout, light, fire, smoke, sea) took a little over two hours — 10–30 minutes per contract, one supervisor correction each.
 4. **On the hard parts, the supervisor found the causes.** The black blotches on the character, the dead walk animation, and the owner of the lump on the nape were all pinned down by the supervisor through reproduction and measurement. Supervisor output was 64% of Qwen's generation (23% in the Inkling period). The harder the work, the more supervision costs.
@@ -229,12 +229,12 @@ vllm serve primitive-ai/Qwen4-35B-A3B-NVFP4 \
 
 | Item | Qwen4-35B-A3B | (ref) Inkling 2 Mini |
 | --- | --- | --- |
-| Weights | 24.8 GiB | ~18.4 GiB |
+| Weights | 24.8 GiB | ≈18.4 GiB |
 | KV cache | 2.378M tokens (2.27× a 1M request) | 1.32M tokens (1.26×) |
 | GPU1 usage | 44.2 GB | 47.3 GB |
-| Real-use decode (median) | ~168 tok/s | ~94 tok/s (opencode average) |
+| Real-use decode (median) | ≈168 tok/s | ≈94 tok/s (opencode average) |
 | Slowdown with context | 182 at 0–100K → 168 tok/s at 600K+ | 122 at 0–100K → 52 tok/s at 800–900K |
-| Largest prompt seen | 999K tokens | ~890K tokens |
+| Largest prompt seen | 999K tokens | ≈890K tokens |
 
 ```mermaid
 xychart-beta
@@ -251,7 +251,7 @@ xychart-beta
 ```mermaid
 flowchart LR
     A["Qwen4 n-gram embedding table<br/>26.8 GB pinned in host RAM"] --> C{"available RAM<br/>267 MB"}
-    B["TRELLIS character 3D<br/>~22 GB RAM"] --> C
+    B["TRELLIS character 3D<br/>≈22 GB RAM"] --> C
     C -->|"12-05 05:38"| D["kernel OOM killer<br/>kills vLLM"]
     D --> E["stopgap<br/>18 GB RAM cap per job<br/>+ OOM priority"]
     D --> F["07:56 table moved to SSD<br/>(disk_offload)<br/>RAM 26.8 → 0.35 GB"]
@@ -274,7 +274,7 @@ flowchart LR
 | Progress reporting | almost none | present, but optimistic |
 | Environment elements under contracts | works | works; 10–30 min per contract |
 | Hard problems like the character | failed | failed; progressed only when the supervisor found causes |
-| Host RAM use | low (5–10 GB) | high (~31 GB before SSD offload) |
+| Host RAM use | low (5–10 GB) | high (≈31 GB before SSD offload) |
 | Supervisor output / model generation | 23% | 64% |
 
 In short:
